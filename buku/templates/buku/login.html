@@ -2,25 +2,171 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Perpustakaan</title>
-    <link rel="stylesheet" href="{% static 'buku/css/login.css' %}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Perpustakaan</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+/* ================= CONTAINER ================= */
+.login-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    width: 900px;
+    max-width: 95%;
+}
+
+/* ================= LOGIN CARD ================= */
+.login-box {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+/* ================= INPUT ================= */
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+/* ================= BUTTON ================= */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* ================= MESSAGE ================= */
+.messages {
+    margin-top: 15px;
+    padding: 0;
+    list-style: none;
+}
+
+.messages li {
+    background: rgba(255,0,0,0.2);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+/* ================= LINK ================= */
+.login-box a {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #aeeaff;
+    text-decoration: none;
+}
+
+.login-box a:hover {
+    text-decoration: underline;
+}
+
+/* ================= RULES CARD ================= */
+.rules-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.rules-box h3 {
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 22px;
+}
+
+.rules-box ul {
+    padding-left: 20px;
+}
+
+.rules-box li {
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 768px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
+
 <body>
+
+<div class="login-container">
+
+    <!-- ===== LOGIN ===== -->
     <div class="login-box">
-        <h2>Perpustakaan Login</h2>
+        <h2>Login Perpustakaan</h2>
         <form method="POST">
             {% csrf_token %}
+
             <div class="input-group">
                 <label>Username</label>
                 <input type="text" name="username" placeholder="Masukkan username" required>
             </div>
+
             <div class="input-group">
                 <label>Password</label>
                 <input type="password" name="password" placeholder="Masukkan password" required>
             </div>
-            <button type="submit">Login</button>
+
+            <button type="submit">Masuk</button>
 
             {% if messages %}
                 <ul class="messages">
@@ -30,7 +176,25 @@
                 </ul>
             {% endif %}
         </form>
-        <a href="{% url 'home' %}">Kembali ke Daftar Buku</a>
+
+        <a href="{% url 'home' %}">← Kembali ke Daftar Buku</a>
     </div>
+
+    <!-- ===== RULES ===== -->
+    <div class="rules-box">
+        <h3>📚 Aturan Perpustakaan</h3>
+        <ul>
+            <li>Perpustakaan buka <b>Senin – Jumat</b></li>
+            <li>Jam operasional: <b>08.00 – 16.00 WIB</b></li>
+            <li><b>Sabtu & Minggu: Tutup</b></li>
+            <li>Maksimal peminjaman <b>2 buku</b></li>
+            <li>Lama peminjaman <b>7 hari</b></li>
+            <li>Denda keterlambatan <b>Rp1.000/hari</b></li>
+            <li>Wajib menjaga ketertiban & kebersihan</li>
+        </ul>
+    </div>
+
+</div>
+
 </body>
 </html>

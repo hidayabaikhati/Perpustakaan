@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Edit Buku</title></head>
+<body>
+<h2>Edit Buku</h2>
+{% if messages %}{% for m in messages %}<p>{{ m }}</p>{% endfor %}{% endif %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+  <input name="judul" value="{{ buku.judul }}" required><br>
+  <input name="penulis" value="{{ buku.penulis }}"><br>
+  <textarea name="deskripsi">{{ buku.deskripsi }}</textarea><br>
+  <input name="penerbit" value="{{ buku.penerbit }}"><br>
+  <input name="tahun_terbit" type="number" value="{{ buku.tahun_terbit }}"><br>
+  <label>Ganti gambar (opsional)</label><input type="file" name="gambar"><br>
+  <label><input type="checkbox" name="is_available" {% if buku.is_available %}checked{% endif %}> Tersedia</label><br>
+  <button type="submit">Simpan</button>
+</form>
+<p><a href="{% url 'admin_buku' %}">Kembali</a></p>
+</body>
+</html>

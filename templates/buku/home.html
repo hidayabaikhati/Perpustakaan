@@ -1,0 +1,25 @@
+<h2>Daftar Buku</h2>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px;">
+    {% for b in buku_list %}
+    <div style="width:200px; padding:10px; border:1px solid #ccc; border-radius:8px;">
+        
+        {% if b.gambar %}
+        <img src="{{ b.gambar.url }}" style="width:100%; height:260px; object-fit:cover; border-radius:5px;">
+        {% else %}
+        <div style="width:100%; height:260px; background:#f2f2f2; display:flex; align-items:center; justify-content:center;">
+            No Image
+        </div>
+        {% endif %}
+
+        <h3>{{ b.judul }}</h3>
+        <p><b>Penulis:</b> {{ b.penulis }}</p>
+        <p><b>Penerbit:</b> {{ b.penerbit }}</p>
+        <p><b>Tahun:</b> {{ b.tahun_terbit }}</p>
+
+        <a href="{% url 'pinjam' b.id %}" style="display:block; margin-top:10px; background:blue; color:white; padding:8px; text-align:center; border-radius:5px;">
+            Pinjam Buku
+        </a>
+    </div>
+    {% endfor %}
+</div>

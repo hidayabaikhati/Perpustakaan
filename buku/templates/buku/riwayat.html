@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <title>Riwayat Peminjaman</title>
+    <style>
+        body {
+            font-family: Poppins, Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .nav {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .nav a {
+            padding: 8px 14px;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            margin: 5px;
+        }
+        .nav a:hover {
+            background: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #222;
+            color: white;
+        }
+        .status-pinjam {
+            color: red;
+            font-weight: bold;
+        }
+        .status-kembali {
+            color: green;
+            font-weight: bold;
+        }
+        .empty {
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Riwayat Peminjaman Buku</h2>
+
+<div class="nav">
+    <a href="{% url 'daftar_buku' %}">Daftar Buku</a>
+    <a href="{% url 'admin_buku' %}">Admin Buku</a>
+</div>
+
+<table>
+    <tr>
+        <th>Buku</th>
+        <th>Nama Peminjam</th>
+        <th>NIM</th>
+        <th>Tgl Pinjam</th>
+        <th>Tgl Kembali</th>
+        <th>Status</th>
+    </tr>
+
+    {% for p in peminjaman %}
+    <tr>
+        <td>{{ p.buku.judul }}</td>
+        <td>{{ p.nama }}</td>
+        <td>{{ p.nim }}</td>
+        <td>{{ p.tgl_pinjam }}</td>
+        <td>{{ p.tgl_kembali }}</td>
+        <td>
+            {% if p.dikembalikan %}
+                <span class="status-kembali">Sudah Dikembalikan</span>
+            {% else %}
+                <span class="status-pinjam">Sedang Dipinjam</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" class="empty">Belum ada riwayat peminjaman.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Hapus Buku</title></head><body>
+  <h2>Konfirmasi Hapus</h2>
+  <p>Yakin ingin menghapus buku: <b>{{ buku.judul }}</b> ?</p>
+  <form method="post">{% csrf_token %}
+    <button type="submit">Ya, hapus</button>
+    <a href="{% url 'admin_buku' %}"><button type="button">Batal</button></a>
+  </form>
+</body></html>

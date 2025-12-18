@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin - Buku</title>
+
+<style>
+body { font-family:'Poppins', sans-serif; background:#f0f2f5; margin:0; padding:0; }
+header { background:#6c63ff; color:white; padding:20px; text-align:center; font-size:22px; font-weight:bold; }
+nav { background:#fff; padding:15px; text-align:center; box-shadow:0 2px 5px rgba(0,0,0,0.1); margin-bottom:20px; }
+nav a { margin: 0 15px; text-decoration:none; color:#6c63ff; font-weight:500; }
+nav a:hover { text-decoration:underline; }
+
+.container {
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+h2 { text-align:center; margin-bottom:20px; color:#333; }
+
+form input, form textarea, form select {
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+form button, .btn {
+    padding:8px 12px;
+    background:#6c63ff;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+    text-decoration:none;
+}
+
+form button:hover, .btn:hover { background:#574fd6; }
+
+table { width:100%; border-collapse: collapse; margin-bottom:20px; }
+table th, table td { border:1px solid #ddd; padding:10px; text-align:center; }
+table th { background:#6c63ff; color:white; }
+table img { width:50px; border-radius:4px; }
+
+.status-dikembalikan { color: green; font-weight:bold; }
+.status-meminjam { color: red; font-weight:bold; }
+</style>
+</head>
+
+<body>
+
+<header>Dashboard Admin Perpustakaan</header>
+
+<nav>
+    <a href="{% url 'admin_buku' %}">Tambah Buku & Daftar</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</nav>
+
+<!-- ================= TAMBAH BUKU ================= -->
+<div class="container">
+<h2>Tambah Buku</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="text" name="judul" placeholder="Judul" required>
+    <input type="text" name="penulis" placeholder="Penulis" required>
+    <textarea name="deskripsi" placeholder="Deskripsi"></textarea>
+    <input type="text" name="penerbit" placeholder="Penerbit">
+    <input type="number" name="tahun_terbit" placeholder="Tahun Terbit">
+    <input type="file" name="gambar">
+    <button type="submit" name="upload">Tambah Buku</button>
+</form>
+</div>
+
+<!-- ================= DAFTAR BUKU ================= -->
+<div class="container">
+<h2>Daftar Buku</h2>
+
+<table>
+<tr>
+    <th>Judul</th>
+    <th>Penulis</th>
+    <th>Deskripsi</th>
+    <th>Penerbit</th>
+    <th>Tahun</th>
+    <th>Gambar</th>
+    <th>Aksi</th>
+</tr>
+
+{% for buku in buku_list %}
+<tr>
+    <td>{{ buku.judul }}</td>
+    <td>{{ buku.penulis }}</td>
+    <td>{{ buku.deskripsi|truncatewords:15|default:"-" }}</td>
+    <td>{{ buku.penerbit|default:"-" }}</td>
+    <td>{{ buku.tahun_terbit|default:"-" }}</td>
+
+    <td>
+        {% if buku.gambar %}
+            <img src="{{ buku.gambar.url }}">
+        {% else %}
+            -
+        {% endif %}
+    </td>
+
+    <td>
+        <a href="{% url 'edit_buku' buku.id %}" class="btn">Edit</a>
+
+        <form action="{% url 'delete_buku' buku.id %}" 
+              method="POST" 
+              style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" onclick="return confirm('Hapus buku ini?');">
+                Hapus
+            </button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<!-- ================= RIWAYAT PEMINJAMAN ================= -->
+<div class="container">
+<h2>Riwayat Peminjaman</h2>
+
+<table>
+<tr>
+    <th>Nama</th>
+    <th>NIM</th>
+    <th>Buku</th>
+    <th>Tanggal Pinjam</th>
+    <th>Tanggal Kembali</th>
+    <th>Status</th>
+    <th>Aksi</th>
+</tr>
+
+{% for p in peminjaman %}
+<tr>
+    <td>{{ p.nama }}</td>
+    <td>{{ p.nim }}</td>
+    <td>{{ p.buku.judul }}</td>
+    <td>{{ p.tgl_pinjam }}</td>
+    <td>{{ p.tgl_kembali }}</td>
+
+    <td>
+        {% if p.dikembalikan %}
+            <span class="status-dikembalikan">Dikembalikan</span>
+        {% else %}
+            <span class="status-meminjam">Masih Dipinjam</span>
+        {% endif %}
+    </td>
+
+    <td>
+        {% if not p.dikembalikan %}
+        <a href="{% url 'kembalikan_buku' p.id %}" class="btn">Kembalikan</a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+</body>
+</html>

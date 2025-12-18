@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Riwayat Peminjaman</title>
+</head>
+<body>
+
+<h2>Riwayat Peminjaman Buku</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Nama</th>
+        <th>NIM</th>
+        <th>Buku</th>
+        <th>Tgl Pinjam</th>
+        <th>Tgl Kembali</th>
+    </tr>
+
+    {% for r in riwayat %}
+    <tr>
+        <td>{{ r.nama }}</td>
+        <td>{{ r.nim }}</td>
+        <td>{{ r.buku.judul }}</td>
+        <td>{{ r.tgl_pinjam }}</td>
+        <td>{{ r.tgl_kembali }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="{% url 'home' %}"><b>Kembali</b></a>
+
+</body>
+</html>

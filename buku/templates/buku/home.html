@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Beranda Perpustakaan</title>
+</head>
+<body>
+<h1>Selamat Datang di Perpustakaan</h1>
+
+<ul>
+{% for b in buku_list %}
+    <li>
+        {{ b.judul }} - {{ b.penulis }}
+        <a href="{% url 'pinjam' b.id %}">Pinjam</a>
+    </li>
+{% empty %}
+    <li>Tidak ada buku tersedia.</li>
+{% endfor %}
+</ul>
+
+<a href="{% url 'logout' %}">Logout</a>
+</body>
+</html>

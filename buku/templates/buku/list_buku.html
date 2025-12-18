@@ -1,0 +1,9 @@
+<h2>Daftar Buku</h2>
+
+<ul>
+    {% for b in buku %}
+        <li>{{ b.judul }} - {{ b.pengarang }}</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'pinjam_buku' %}">Pinjam Buku</a>

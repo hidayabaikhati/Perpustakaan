@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Buku</title>
+    <style>
+        body { font-family: Poppins, sans-serif; margin:0; padding:0; background: linear-gradient(135deg,#f5f7fa,#c3cfe2); }
+        header { background:#0e0977; color:white; padding:20px 40px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 6px rgba(0,0,0,0.1); }
+        header a { color:white; text-decoration:none; margin-left:15px; font-weight:500; transition:color .3s; }
+        header a:hover { color:#ffd700; }
+        h2 { text-align:center; margin:30px 0 20px; color:#333; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px; padding:0 40px 40px; }
+        .buku-card { background:white; border-radius:12px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.1); text-align:center; transition:transform .3s, box-shadow .3s; padding-bottom:15px; }
+        .buku-card:hover { transform:translateY(-5px); box-shadow:0 12px 25px rgba(0,0,0,0.15); }
+        .buku-card img { width:150px; height:220px; object-fit:cover; margin-top:15px; border-radius:8px; }
+        .buku-card h4 { margin:10px 0 5px; font-size:16px; color:#333; }
+        .info { font-size:13px; color:#444; margin-bottom:5px; }
+        .deskripsi { font-size:12px; color:#555; padding:0 10px; margin-bottom:10px; height:40px; overflow:hidden; }
+        .pinjam { display:inline-block; margin-bottom:10px; text-decoration:none; background:#4CAF50; color:white; padding:8px 16px; border-radius:6px; font-weight:500; transition:background .3s; }
+        .pinjam:hover { background:#3e8e41; }
+        .not-available { color:red; font-weight:600; margin-bottom:10px; display:inline-block; }
+        .pagination { text-align:center; margin-bottom:40px; }
+        .pagination a { display:inline-block; margin:0 5px; padding:8px 14px; background:#6c63ff; color:white; text-decoration:none; border-radius:6px; transition:background .3s; }
+        .pagination a:hover { background:#574fd6; }
+        .pagination span { margin:0 5px; padding:8px 14px; font-weight:500; }
+    </style>
+</head>
+<body>
+    <header>
+        <div>Perpustakaan</div>
+        <div>
+            <a href="{% url 'riwayat_user' %}">Riwayat Peminjaman</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </header>
+
+    <h2>Daftar Buku</h2>
+
+    <div class="grid">
+        {% for b in buku_list %}
+        <div class="buku-card">
+            {% if b.gambar %}
+                <img src="{{ b.gambar.url }}" alt="{{ b.judul }}">
+            {% else %}
+                <img src="{% static 'no-image.png' %}" alt="No Image">
+            {% endif %}
+
+            <h4>{{ b.judul }}</h4>
+
+            <p class="info"><b>Penulis:</b> {{ b.penulis }}</p>
+            <p class="info"><b>Penerbit:</b> {{ b.penerbit }}</p>
+            <p class="info"><b>Tahun:</b> {{ b.tahun_terbit|default:"-" }}</p>
+
+            {# truncatewords adalah filter bawaan Django: memotong kata, mis. 15 kata #}
+            {% with b.deskripsi|default:"-"|truncatewords:15 as deskripsi_singkat %}
+            <p class="deskripsi">{{ deskripsi_singkat }}</p>
+            {% endwith %}
+
+            {% if b.is_available %}
+                <a href="{% url 'pinjam' b.id %}" class="pinjam">Pinjam</a>
+            {% else %}
+                <span class="not-available">Sedang Dipinjam</span>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p style="text-align:center;">Tidak ada buku tersedia.</p>
+        {% endfor %}
+    </div>
+
+    <div class="pagination">
+        {% if buku_list.has_previous %}
+            <a href="?page={{ buku_list.previous_page_number }}">Previous</a>
+        {% endif %}
+        <span>Page {{ buku_list.number }} of {{ buku_list.paginator.num_pages }}</span>
+        {% if buku_list.has_next %}
+            <a href="?page={{ buku_list.next_page_number }}">Next</a>
+        {% endif %}
+    </div>
+</body>
+</html>

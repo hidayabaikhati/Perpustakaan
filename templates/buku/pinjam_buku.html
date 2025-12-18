@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pinjam Buku</title>
+</head>
+<body>
+
+<h2>Form Peminjaman: {{ buku.judul }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    Nama: <br>
+    <input type="text" name="nama" required><br><br>
+
+    NIM: <br>
+    <input type="text" name="nim" required><br><br>
+
+    Tanggal Pinjam: <br>
+    <input type="date" name="tgl_pinjam" required><br><br>
+
+    Tanggal Kembali: <br>
+    <input type="date" name="tgl_kembali" required><br><br>
+
+    <button type="submit">Simpan</button>
+</form>
+
+</body>
+</html>
